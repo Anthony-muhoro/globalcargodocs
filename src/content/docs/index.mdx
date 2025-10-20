@@ -1,40 +1,83 @@
 ---
-title: Welcome to Starlight
-description: Get started building your docs site with Starlight.
-template: splash # Remove or comment out this line to display the site sidebar on this page.
+title: Global Cargo Shipping Management System
+description: Centralized maritime logistics and decision support documentation for fleet, cargo, and shipment management.
+template: splash
 hero:
-  tagline: Congrats on setting up a new Starlight project!
+  tagline: Empowering Maritime Logistics Through Data-Driven Intelligence
   image:
-    file: ../../assets/houston.webp
+    file: ../../assets/ship-globe.jpeg
   actions:
-    - text: Example Guide
-      link: /guides/example/
+    - text: Get Started
+      link: /project_documentation/
       icon: right-arrow
-    - text: Read the Starlight docs
-      link: https://starlight.astro.build
-      icon: external
+    - text: View MIS Documentation
+      link: /mis_project_documentation/
+      icon: document
       variant: minimal
 ---
 
-import { Card, CardGrid } from '@astrojs/starlight/components';
+import { Card, CardGrid } from "@astrojs/starlight/components";
 
-## Next steps
+## Welcome to the Global Cargo Shipping Management System Docs
+
+A complete documentation portal for the **Global Cargo Shipping Management System (GCSMS)** — a full-stack maritime logistics and business intelligence platform.  
+This site provides a deep dive into every component, from backend architecture to decision support dashboards.
 
 <CardGrid stagger>
-	<Card title="Update content" icon="pencil">
-		Edit `src/content/docs/index.mdx` to see this page change.
-	</Card>
-	<Card title="Change page layout" icon="document">
-		Delete `template: splash` in `src/content/docs/index.mdx` to display a
-		sidebar on this page.
-	</Card>
-	<Card title="Add new content" icon="add-document">
-		Add Markdown or MDX files to `src/content/docs` to create new pages.
-	</Card>
-	<Card title="Configure your site" icon="setting">
-		Edit your `sidebar` and other config in `astro.config.mjs`.
-	</Card>
-	<Card title="Read the docs" icon="open-book">
-		Learn more in [the Starlight Docs](https://starlight.astro.build/).
-	</Card>
+  <Card title="📘 Project Documentation" icon="book" link="/project_documentation/">
+    Explore the core design, database schema, and user stories for the GCSMS project. Perfect for developers, engineers, and documentation reviewers.
+  </Card>
+
+{" "}
+
+<Card
+  title="📊 MIS Documentation"
+  icon="chart-bar"
+  link="/mis_project_documentation/"
+>
+  Learn how the system supports strategic decision-making, predictive analytics,
+  and operational intelligence.
+</Card>
+
+{" "}
+
+<Card title="⚙️ WARP & Development Guide" icon="terminal" link="/warp/">
+  Get developer instructions, setup steps, and environment details for running
+  and maintaining the system locally.
+</Card>
+
+{" "}
+
+<Card
+  title="🧠 System Architecture"
+  icon="diagram"
+  link="/project_documentation/#technical-architecture"
+>
+  Understand the backend, frontend, and database architecture powering the
+  system — from Express and Prisma to React and Tailwind.
+</Card>
+
+{" "}
+
+<Card
+  title="📦 Entities & Relationships"
+  icon="database"
+  link="/project_documentation/#database-schema"
+>
+  See the data model linking ships, cargo, crew, ports, and clients with
+  detailed SQL and Prisma schema structures.
+</Card>
+
+  <Card title="🚀 Getting Started" icon="rocket" link="/warp/#development-commands">
+    Step-by-step setup guide for developers — run locally, seed data, and start exploring analytics and dashboards.
+  </Card>
 </CardGrid>
+
+---
+
+### 💡 About This Documentation
+
+This documentation is built using **Astro Starlight**, a fast and flexible static site generator designed for technical documentation.  
+It’s fully powered by **Markdown**, with sections for technical design, data modeling, analytics, and decision support insights.
+
+_Your one-stop reference for understanding and managing the Global Cargo Shipping Management System._
