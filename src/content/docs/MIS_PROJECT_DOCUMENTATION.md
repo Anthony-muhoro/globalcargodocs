@@ -5,42 +5,65 @@ description: "Comprehensive Management Information System for maritime cargo and
 
 ---
 
+# Global Cargo Management Information System
+
+## Project Report
+
+![System Overview](src/assets/report-hero.jpg)
+
+---
+
+## Table of Contents
+
+1. [Introduction](#1-introduction)
+2. [System Design](#2-system-design)
+3. [Implementation](#3-implementation)
+4. [Decision-Support](#4-decision-support)
+5. [Conclusion & Recommendations](#5-conclusion--recommendations)
+
+---
+
 ## 1. Introduction
 
-#### 1.1 Background
+### Problem Statement
 
-Maritime logistics remains one of the most data-intensive sectors globally, yet many shipping operations still rely on manual systems and fragmented platforms. The result is inefficiency, slow decision-making, and limited transparency.
+Maritime shipping companies face critical operational challenges in managing their fleets, crew, cargo, and logistics operations. The Global Cargo Management Information System (MIS) addresses these inefficiencies through integrated digital solutions.
 
-Recent industry analyses highlight the following issues:
+### Key Problems Solved
 
-- **Fragmented systems** slow data sharing across logistics chains (BuyCo Blog, 2022)
-- **Congestion and inefficiencies** at major ports hinder cargo flow (AllThingsSupplyChain, 2025)
-- **Manual tracking processes** reduce visibility in real-time operations (Veson Nautical, 2023)
-- **Low technology adoption** persists across fleet operations (Fleetio, 2025)
-- **Ineffective route planning** increases operational costs (Logistics Bureau, 2025)
+**Fleet Management Inefficiencies**
 
-### 1.2 Problem Definition
+- Lack of real-time visibility into ship status, utilization rates, and maintenance schedules
+- Difficulty tracking vessel locations and journey progress
+- Suboptimal fleet deployment decisions
 
-Global shipping organizations experience difficulty coordinating cargo, ships, and crew using separate systems. This causes delays, miscommunication, and data duplication. Without a unified system, fleet operators cannot make timely, data-driven decisions.
+**Fragmented Data Systems**
 
-### 1.3 Objective
+- Information scattered across multiple disconnected systems
+- Slow, error-prone decision-making processes
+- Inconsistent data quality and accessibility
 
-To design and develop a **Management Information System (MIS)** that integrates ship, port, cargo, and crew data to:
+**Resource Allocation Challenges**
 
-- Provide **real-time fleet tracking**
-- Support **strategic and operational decisions**
-- Enhance **efficiency and transparency** in cargo management
-- Deliver **predictive analytics** for maintenance and route optimization
+- Inefficient crew assignments and scheduling
+- Poor optimization of ship-to-crew matching
+- Difficulty forecasting resource requirements
 
-### 1.4 Scope
+**Limited Performance Insights**
 
-The system covers:
+- No unified view of operational metrics
+- Insufficient route efficiency analysis
+- Lack of predictive analytics for planning
 
-- Ship and journey management
-- Cargo tracking and route optimization
-- Crew assignment and workload analytics
-- Port performance evaluation
-- Decision-support dashboards for management
+### Why It Matters
+
+The maritime industry moves 90% of global trade, making operational efficiency critical for:
+
+- **Economic Impact**: Reduced operational costs through optimized resource utilization
+- **Customer Satisfaction**: Improved on-time delivery and shipment tracking
+- **Competitive Advantage**: Data-driven decision making enables faster, more accurate responses
+- **Regulatory Compliance**: Better record-keeping and audit trails
+- **Revenue Growth**: Enhanced capacity planning and fleet utilization
 
 ---
 
@@ -48,247 +71,443 @@ The system covers:
 
 ### 2.1 System Architecture
 
-```mermaid
-graph TB
-    A["Frontend (React 18.2.0)"] --> B["Express.js API Gateway"]
-    B --> C["Backend Services (Node.js)"]
-    C --> D["PostgreSQL Database"]
-    C --> E["Tracking Simulator"]
-    C --> F["Analytics Engine"]
+![System Architecture](src/assets/system-architecture.jpg)
 
-    G["Fleet Manager"] --> A
-    H["Logistics Coordinator"] --> A
-    I["Executive Management"] --> A
-    J["Port Supervisor"] --> A
+The system follows a modern three-tier architecture:
 
-    A --> K["Decision Dashboards"]
-    A --> L["Map Visualization"]
-```
+**Frontend Layer (React)**
 
-**Explanation:**
-The architecture follows a three-tier design:
+- Interactive dashboards for real-time monitoring
+- Journey planning and management interfaces
+- Advanced mapping and tracking visualizations
+- Analytics and reporting modules
 
-- **Frontend:** Built with React for dashboards and interactive maps
-- **Backend:** Node.js + Express handles business logic and APIs
-- **Database:** PostgreSQL stores normalized data for all entities
-- **Real-Time Engine:** Simulates ship movements and journey progress
-- **Analytics Engine:** Provides performance metrics and predictions
+**Backend Layer (Node.js/Express)**
 
-### 2.2 Data Flow Diagram (Level 0)
+- RESTful API services
+- Real-time position simulator
+- Journey management controller
+- Authentication and authorization services
 
-```mermaid
-graph LR
-    A["User (Fleet Operator)"] --> B["Data Input (Ships, Cargo, Ports, Crew)"]
-    B --> C["Data Validation & Processing"]
-    C --> D["Real-Time Tracking Module"]
-    D --> E["Analytics Engine"]
-    E --> F["Dashboard / Reports"]
-    F --> G["Decision Makers"]
-```
+**Data Layer (PostgreSQL)**
 
-**Flow Explanation:**
-Users enter ship, cargo, and crew information. Data passes through validation and processing, then into the tracking and analytics modules, where it is visualized for decision support.
+- Relational database for structured data
+- File storage for documents and media
+- Caching layer for performance optimization
 
-### 2.3 Entity–Relationship Diagram (ERD)
+### 2.2 Data Flow Diagram (DFD)
 
-```mermaid
-erDiagram
-    CLIENT {
-        int client_id PK
-        string name
-        string email
-        string phone
-    }
+![Data Flow Diagram](src/assets/dfd-diagram.jpg)
 
-    CARGO {
-        int cargo_id PK
-        string description
-        decimal weight
-        string type
-        int client_id FK
-    }
+**Level 0 - Context Diagram:**
 
-    SHIP {
-        int ship_id PK
-        string name
-        string registration
-        decimal capacity
-        string status
-    }
+- **External Entities**: Users (Managers, Coordinators, Operators), Ports, Ships
+- **Main Process**: Global Cargo MIS
+- **Data Flows**: Ship data, Journey plans, Tracking updates, Analytics reports
 
-    JOURNEY {
-        int journey_id PK
-        int ship_id FK
-        int origin_port_id FK
-        int destination_port_id FK
-        datetime departure_time
-        datetime estimated_arrival
-        string status
-    }
+**Level 1 - Major Processes:**
 
-    PORT {
-        int port_id PK
-        string name
-        string country
-        decimal latitude
-        decimal longitude
-    }
+1. **Fleet Management**: Ship registration, status tracking, maintenance scheduling
+2. **Journey Planning**: Route creation, port selection, schedule optimization
+3. **Real-Time Tracking**: Position updates, journey monitoring, alert generation
+4. **Analytics Engine**: KPI calculation, performance analysis, trend reporting
+5. **User Management**: Authentication, authorization, role-based access
 
-    CREW {
-        int crew_id PK
-        string name
-        string role
-        int ship_id FK
-    }
+### 2.3 Entity Relationship Diagram (ERD)
 
-    CLIENT ||--o{ CARGO : owns
-    SHIP ||--o{ JOURNEY : undertakes
-    SHIP ||--o{ CREW : employs
-    JOURNEY }o--|| PORT : connects
-    CARGO ||--o{ JOURNEY : shipped_via
-```
+![Entity Relationship Diagram](src/assets/erd-diagram.jpg)
 
-**Key Entities & Relationships:**
+**Core Entities:**
 
-- Clients own multiple cargo shipments
-- Ships undertake journeys between ports
-- Crew belong to ships
-- Cargo moves across journeys between ports
+**Ships**
+
+- ship_id (PK), name, capacity, status, type, registration_number
+- Relationships: One-to-Many with Journeys, Crew Assignments
+
+**Journeys**
+
+- journey_id (PK), ship_id (FK), departure_port_id (FK), arrival_port_id (FK)
+- departure_date, arrival_date, status, route_data
+- Relationships: Many-to-One with Ships, Ports
+
+**Ports**
+
+- port_id (PK), name, country, location, capacity, efficiency_rating
+- Relationships: One-to-Many with Journeys
+
+**Crew**
+
+- crew_id (PK), name, rank, experience, availability_status
+- Relationships: Many-to-Many with Ships (via Crew_Assignments)
+
+**Cargo**
+
+- cargo_id (PK), journey_id (FK), type, weight, value, status
+- Relationships: Many-to-One with Journeys
+
+### 2.4 Input/Output Descriptions
+
+**Key Inputs:**
+
+- Ship registration data (name, specifications, capacity)
+- Journey plans (routes, ports, schedules)
+- Crew information (qualifications, assignments)
+- Real-time position data (GPS coordinates, timestamps)
+- Port details (locations, capabilities, performance metrics)
+
+**Key Outputs:**
+
+- Interactive fleet dashboards with real-time status
+- Journey tracking maps (Radar view and Globe view)
+- Performance analytics reports
+- Crew utilization insights
+- Predictive maintenance alerts
+- Route optimization recommendations
 
 ---
 
-## 3. System Development
+## 3. Implementation
 
-### 3.1 Tools and Technologies
+### 3.1 Technology Stack
 
-| Layer          | Technology Stack                             |
-| -------------- | -------------------------------------------- |
-| Frontend       | React 18.2.0, Tailwind CSS, shadcn/ui        |
-| Backend        | Node.js, Express.js, Prisma ORM              |
-| Database       | PostgreSQL 14+                               |
-| Real-Time Mod. | GPS Coordinate Simulator                     |
-| Security       | JWT Authentication, HTTPS, Role-Based Access |
-| Analytics      | Predictive Maintenance, Route Efficiency     |
-| Deployment     | Vite, Docker Containerization                |
+**Frontend Technologies:**
 
-### 3.2 Functional Components
+- **React 18.2.0**: Component-based UI development
+- **TypeScript**: Type-safe code for reliability
+- **Tailwind CSS**: Responsive, modern styling
+- **React Query**: Efficient data fetching and caching
+- **React Router**: Navigation and routing
 
-| Component        | Function                                  |
-| ---------------- | ----------------------------------------- |
-| Ship Module      | Manage ship details and capacity          |
-| Cargo Module     | Track cargo type, weight, and client info |
-| Journey Module   | Schedule routes, simulate progress        |
-| Crew Module      | Manage crew assignments and workload      |
-| Port Module      | Monitor port info and performance         |
-| Analytics Engine | Calculate KPIs and generate reports       |
-| Security Module  | Handle authentication and authorization   |
+**Backend Technologies:**
 
-### 3.3 Inputs, Processes, and Outputs
+- **Node.js & Express**: RESTful API services
+- **PostgreSQL**: Relational database management
+- **JSON Web Tokens**: Secure authentication
+- **WebSocket**: Real-time data streaming
 
-| Type      | Description                                  |
-| --------- | -------------------------------------------- |
-| Inputs    | Ship details, cargo manifests, crew data     |
-| Processes | Data validation, analytics computation       |
-| Outputs   | Dashboards, reports, alerts, recommendations |
+**Development Tools:**
 
-### 3.4 Security Measures
+- **Vite**: Fast build tooling
+- **ESLint**: Code quality enforcement
+- **Git**: Version control
 
-- **Authentication:** JWT-based token system
-- **Authorization:** Role-based permissions (Admin, Operator, Manager)
-- **Rate Limiting:** Prevents excessive API calls (100 requests/min)
-- **Validation:** All data sanitized using Zod schemas
-- **Encryption:** HTTPS and encrypted database storage
+### 3.2 System Screenshots
 
----
+![Dashboard Interface](src/assets/dashboard-interface.jpg)
 
-## 4. Decision-Support Component
+**Main Dashboard Features:**
 
-### Decision Levels & Outputs
+- Real-time fleet status overview
+- Interactive map with ship tracking
+- Key performance indicators (KPIs)
+- Quick access navigation menu
+- Performance analytics charts
 
-| Decision Level | Decision Type            | System Output                     |
-| -------------- | ------------------------ | --------------------------------- |
-| Strategic      | Fleet Expansion, Routing | Efficiency Reports, Profitability |
-| Tactical       | Maintenance Scheduling   | Predictive Alerts                 |
-| Operational    | Cargo Allocation         | Live Dashboard, Route Tracking    |
-| Resource       | Crew Optimization        | Workload Analytics                |
-| Performance    | Port Benchmarking        | Throughput Dashboards             |
+**Journey Management:**
 
-### Example Dashboard Metrics
+- Journey creation and planning interface
+- Route visualization on interactive maps
+- Progress tracking with real-time updates
+- Dual-view mode (Radar and Globe)
 
-| Metric                | Purpose                   |
-| --------------------- | ------------------------- |
-| Fleet Utilization (%) | Active vs Idle Ships      |
-| Route Efficiency      | Measures On-Time Delivery |
-| Maintenance Alerts    | Predict Downtime          |
-| Port Throughput       | Compares Port Performance |
-| Crew Workload Index   | Tracks Staffing Balance   |
+**Fleet Monitoring:**
 
----
+- Ship status cards with detailed information
+- Maintenance schedule tracking
+- Utilization metrics and insights
+- Crew assignment overview
 
-## 5. Implementation and Testing
+### 3.3 Key Features Implemented
 
-### Implementation Phases
+**1. Real-Time Ship Tracking**
 
-| Phase | Activities                                  |
-| ----- | ------------------------------------------- |
-| 1     | Stakeholder Interviews & Data Mapping       |
-| 2     | Created ERD, DFD, Architecture Diagrams     |
-| 3     | Implemented Backend, Frontend, and Database |
-| 4     | Performed Unit and Integration Testing      |
-| 5     | Deployed Prototype using Docker & Vite      |
-| 6     | Conducted Demo: CRUD → Analytics → Output   |
+- Dual-mode visualization (Radar and Globe views)
+- Automatic position updates every 3 seconds
+- Journey progress monitoring
+- Route deviation alerts
 
-### Testing Summary
+**2. Journey Management**
 
-- **Functional Testing:** Verified CRUD operations
-- **Security Testing:** Validated JWT, RBAC, HTTPS
-- **Performance Testing:** Dashboards under 2s load
-- **User Testing:** Collected feedback from logistics managers
+- Intuitive journey creation workflow
+- Port selection and route planning
+- Schedule optimization
+- Status tracking (Active, Completed, Scheduled)
+
+**3. Analytics Dashboard**
+
+- Fleet utilization metrics
+- Route efficiency analysis
+- Crew productivity insights
+- Port performance comparisons
+
+**4. Responsive Design**
+
+- Mobile-friendly interface
+- Adaptive layouts for all screen sizes
+- Touch-optimized controls
 
 ---
 
-## 6. Conclusion and Recommendations
+## 4. Decision-Support
 
-### Conclusion
+![Decision Support System](src/assets/decision-support.jpg)
 
-The Global Cargo Management Information System (MIS) integrates all key maritime operations into one platform. It transforms raw shipping data into actionable insights for better decision-making.
+### 4.1 How the System Helps Managers
 
-### Key Achievements
+**Fleet Operations Managers:**
 
-- Real-time visibility of ships and cargo
-- Predictive maintenance and optimized routing
-- Enhanced managerial decision-making
-- Compliance with SIT400 MIS project requirements
+- **Real-time Visibility**: Live tracking of all ships with instant status updates
+- **Capacity Planning**: Visual dashboards showing fleet utilization and availability
+- **Predictive Maintenance**: Automated alerts for maintenance scheduling based on usage patterns
+- **Performance Metrics**: Ship-level KPIs for identifying high and low performers
 
-### Recommendations
+**Logistics Coordinators:**
 
-1. Integrate AIS/Satellite data for live tracking
-2. Implement AI route optimization with weather inputs
-3. Develop a mobile companion app for crew access
-4. Add blockchain for document authentication
-5. Use IoT sensors for cargo condition monitoring
+- **Route Optimization**: Analytics comparing route efficiency and suggesting improvements
+- **Port Selection**: Performance data helping choose optimal ports for journeys
+- **ETA Tracking**: Real-time journey progress with accurate arrival predictions
+- **Historical Analysis**: Past journey data for informed route planning
+
+**Human Resources Managers:**
+
+- **Crew Analytics**: Workload distribution and utilization metrics
+- **Demand Forecasting**: Predictive analysis of crew requirements
+- **Assignment Optimization**: Data-driven crew-to-ship matching recommendations
+- **Skills Gap Analysis**: Identification of training needs
+
+**Executive Management:**
+
+- **Strategic KPIs**: High-level dashboards with operational and financial metrics
+- **Trend Analysis**: Historical data visualization for identifying patterns
+- **ROI Metrics**: Cost-benefit analysis of fleet operations
+- **Predictive Insights**: Future demand forecasting and capacity planning
+
+### 4.2 Decision Support Capabilities
+
+**Data Integration:**
+
+- Consolidates information from multiple sources into unified views
+- Eliminates data silos and manual consolidation efforts
+- Provides single source of truth for all stakeholders
+
+**Real-Time Analytics:**
+
+- Instant access to current operational status
+- Live alerts for critical events requiring attention
+- Automated anomaly detection and notifications
+
+**Historical Intelligence:**
+
+- Trend analysis across multiple time periods
+- Performance benchmarking against historical baselines
+- Seasonal pattern recognition
+
+**Predictive Analytics:**
+
+- Demand forecasting for resources and capacity
+- Maintenance prediction reducing unplanned downtime
+- Route optimization based on historical performance
+
+**Scenario Planning:**
+
+- What-if analysis for journey planning
+- Resource allocation simulations
+- Risk assessment and mitigation planning
 
 ---
 
-## 7. References
+## 5. Conclusion & Recommendations
 
-1. BuyCo Blog (2022). Challenges of Maritime Logistics.  
-   https://buyco.co/blog/digital-transformation/challenges-maritime-ogistics/?utm_source=chatgpt.com
+### 5.1 System Strengths
 
-2. AllThingsSupplyChain (2025). Tackling Inefficiencies in the Maritime Supply Chain.  
-   https://www.allthingssupplychain.com/tackling-inefficiencies-in-the-maritime-supply-chain/?utm_source=chatgpt.com
+**✅ Comprehensive Integration**
 
-3. Veson Nautical (2023). 5 Marine Supply Chain Challenges and How to Overcome Them.  
-   https://veson.com/blog/5-marine-supply-chain-challenges-and-how-to-overcome-them/?utm_source=chatgpt.com
+- Single platform covering all major maritime operations
+- Seamless data flow between modules
+- Unified user experience across functions
 
-4. Fleetio (2025). State of Fleet Management 2025.  
-   https://www.fleetio.com/blog/state-of-fleet-management-2025?utm_source=chatgpt.com
+**✅ Real-Time Capabilities**
 
-5. Logistics Bureau (2025). 10 Freight Management Mistakes and How to Avoid Them.  
-   https://www.logisticsbureau.com/10-freight-management-mistakes-and-how-to-avoid-them/?utm_source=chatgpt.com
+- Live ship tracking with multiple visualization modes
+- Instant operational insights and alerts
+- Up-to-date dashboards eliminating reporting delays
+
+**✅ User-Centric Design**
+
+- Intuitive interfaces requiring minimal training
+- Role-based views tailored to user needs
+- Responsive design supporting mobile operations
+
+**✅ Scalable Architecture**
+
+- Modern tech stack supporting growth
+- Modular design enabling easy feature additions
+- Cloud-ready for deployment flexibility
+
+**✅ Data-Driven Insights**
+
+- Rich analytics supporting better decisions
+- Historical trends and predictive capabilities
+- Performance metrics at all operational levels
+
+### 5.2 Current Limitations
+
+**⚠️ External Integration**
+
+- Limited connectivity with third-party maritime systems
+- Manual data entry required for some external sources
+- No automated port authority data synchronization
+
+**⚠️ Advanced Analytics**
+
+- Basic predictive models requiring enhancement
+- Limited AI/ML capabilities for deeper insights
+- No automated optimization algorithms
+
+**⚠️ Mobile Application**
+
+- Web-responsive but lacks native mobile apps
+- Offline functionality not yet implemented
+- Limited mobile-specific features
+
+**⚠️ Reporting Customization**
+
+- Fixed report templates with limited customization
+- No ad-hoc query builder for users
+- Export options could be expanded
+
+### 5.3 Recommendations for Improvement
+
+**Phase 1 - Immediate Enhancements (3-6 months)**
+
+1. **API Integrations**
+
+   - Develop connectors for major port authority systems
+   - Integrate weather service APIs for route planning
+   - Connect with AIS (Automatic Identification System) networks
+
+2. **Reporting Enhancement**
+
+   - Add custom report builder
+   - Expand export formats (PDF, Excel, CSV)
+   - Enable scheduled report delivery
+
+3. **User Experience**
+   - Add onboarding tutorials
+   - Implement contextual help system
+   - Enhance mobile touch interactions
+
+**Phase 2 - Medium-term Development (6-12 months)**
+
+4. **Native Mobile Applications**
+
+   - Develop iOS and Android apps
+   - Implement offline mode with sync
+   - Add mobile-specific features (camera for documentation)
+
+5. **Advanced Analytics**
+
+   - Integrate machine learning for route optimization
+   - Develop predictive maintenance algorithms
+   - Add demand forecasting models
+
+6. **Automation Features**
+   - Automated journey scheduling
+   - Smart crew assignment recommendations
+   - Intelligent alert management
+
+**Phase 3 - Long-term Vision (12-24 months)**
+
+7. **AI Integration**
+
+   - Natural language query interface
+   - Automated decision recommendations
+   - Computer vision for cargo inspection
+
+8. **IoT Integration**
+
+   - Direct sensor integration from ships
+   - Real-time cargo condition monitoring
+   - Automated maintenance triggers
+
+9. **Blockchain Integration**
+   - Immutable audit trails
+   - Smart contracts for cargo delivery
+   - Decentralized data verification
+
+### 5.4 Success Metrics
+
+**Operational Efficiency**
+
+- Target: 25% reduction in manual data entry
+- Target: 30% improvement in fleet utilization rates
+- Target: 20% reduction in journey planning time
+
+**Cost Savings**
+
+- Target: 15% reduction in operational costs
+- Target: 40% decrease in fuel costs through route optimization
+- Target: 35% reduction in unplanned maintenance incidents
+
+**User Adoption**
+
+- Target: 90% user adoption within 6 months
+- Target: Average user satisfaction score >4.5/5
+- Target: 80% reduction in support tickets after training
+
+### 5.5 Final Remarks
+
+The Global Cargo Management Information System successfully addresses the critical operational challenges faced by maritime shipping companies. By providing real-time visibility, integrated data management, and powerful analytics, the system enables data-driven decision-making across all organizational levels.
+
+The modern technology stack ensures scalability and maintainability, while the user-centric design promotes rapid adoption. With the recommended enhancements, the system is positioned to evolve into a comprehensive maritime operations platform that can drive significant competitive advantages.
+
+**Key Takeaway**: This MIS transforms fragmented, reactive maritime operations into a unified, proactive, and intelligent management ecosystem that empowers managers to make faster, more accurate decisions while optimizing resource utilization and reducing operational costs.
 
 ---
 
-## Final Statement
+## Appendix
 
-The Global Cargo MIS exemplifies how a modern Management Information System supports maritime logistics. It aligns perfectly with SIT400 requirements, illustrating the process of data collection → processing → analysis → decision-making. The system delivers measurable efficiency, data integrity, and managerial insight for global cargo and fleet operations.
+### A. System Requirements
+
+**Hardware Requirements:**
+
+- Modern web browser (Chrome, Firefox, Safari, Edge)
+- Minimum 4GB RAM
+- Stable internet connection (1 Mbps minimum)
+
+**Server Requirements:**
+
+- Node.js 18+ runtime
+- PostgreSQL 14+ database
+- 4GB RAM minimum (8GB recommended)
+- 50GB storage minimum
+
+### B. User Roles
+
+1. **System Administrator**: Full system access and configuration
+2. **Fleet Manager**: Fleet operations and journey management
+3. **Logistics Coordinator**: Journey planning and tracking
+4. **HR Manager**: Crew management and analytics
+5. **Executive**: Read-only access to dashboards and reports
+6. **Tracking Operator**: Real-time monitoring and alerts
+
+### C. Security Features
+
+- Role-based access control (RBAC)
+- JWT-based authentication
+- Encrypted data transmission (HTTPS)
+- Audit logging for all operations
+- Secure password policies
+
+---
+
+**Document Information**
+
+- **Version**: 1.0
+- **Date**: 2025
+- **Status**: Production Ready
+- **Technology**: React 18.2.0 | Node.js | PostgreSQL
+
+---
+
+_This report provides a comprehensive overview of the Global Cargo Management Information System, demonstrating how modern technology can transform maritime operations through integrated, real-time, and intelligent decision support._
