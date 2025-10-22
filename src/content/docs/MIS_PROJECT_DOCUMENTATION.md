@@ -5,11 +5,7 @@ description: "Comprehensive Management Information System for maritime cargo and
 
 ---
 
-# Global Cargo Management Information System
-
-## Project Report
-
-![System Overview](src/assets/report-hero.jpg)
+![System Overview](../../assets/report-hero.jpg)
 
 ---
 
@@ -71,7 +67,7 @@ The maritime industry moves 90% of global trade, making operational efficiency c
 
 ### 2.1 System Architecture
 
-![System Architecture](src/assets/system-architecture.jpg)
+![System Architecture](../../assets/Analytics.png)
 
 The system follows a modern three-tier architecture:
 
@@ -97,7 +93,7 @@ The system follows a modern three-tier architecture:
 
 ### 2.2 Data Flow Diagram (DFD)
 
-![Data Flow Diagram](src/assets/dfd-diagram.jpg)
+![Data Flow Diagram](../../assets/Analytics.png)
 
 **Level 0 - Context Diagram:**
 
@@ -115,7 +111,7 @@ The system follows a modern three-tier architecture:
 
 ### 2.3 Entity Relationship Diagram (ERD)
 
-![Entity Relationship Diagram](src/assets/erd-diagram.jpg)
+![Entity Relationship Diagram](../../assets/Analytics.png)
 
 **Core Entities:**
 
@@ -193,7 +189,7 @@ The system follows a modern three-tier architecture:
 
 ### 3.2 System Screenshots
 
-![Dashboard Interface](src/assets/dashboard-interface.jpg)
+![Dashboard Interface](../../assets/dashboard.png)
 
 **Main Dashboard Features:**
 
@@ -250,7 +246,7 @@ The system follows a modern three-tier architecture:
 
 ## 4. Decision-Support
 
-![Decision Support System](src/assets/decision-support.jpg)
+![Decision Support System](../../assets/Analytics.png)
 
 ### 4.1 How the System Helps Managers
 
